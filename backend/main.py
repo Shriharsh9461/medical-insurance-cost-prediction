@@ -21,11 +21,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS configuration (local development)
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[
+        "https://medical-insurance-cost-prediction-f.vercel.app"
+    ],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
