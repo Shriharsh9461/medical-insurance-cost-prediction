@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://medipredict-api-clc1.onrender.com/";
 
 const form = document.getElementById("insuranceForm");
 const predictBtn = document.getElementById("predictBtn");
