@@ -1,0 +1,11 @@
+{
+    "model": "Multiple Linear Regression",
+    "mae": 4177.045561036326,
+    "mse": 35478020.67523562,
+    "rmse": 5956.342894363589,
+    "r2_score": 0.8069287081198011,
+    "adjusted_r2": 0.8009651160926134,
+    "cross_validation_mean_r2": 0.7467384760760103,
+    "cross_validation_std": 0.024706364468480423,
+    "currency": "USD"
+}

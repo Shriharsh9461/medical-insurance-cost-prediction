@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Insurance Cost Prediction</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">MediPredict</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#predict">Prediction</a>
+            <a href="#performance">Performance</a>
+            <a href="#dataset">Dataset</a>
+            <a href="#workflow">How It Works</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Medical Insurance Cost Prediction</h1>
+
+        <p>
+            Predict your estimated medical insurance charges
+            using Machine Learning.
+        </p>
+    </section>
+
+    <!-- Prediction Section -->
+    <main class="container" id="predict">
+
+        <section class="form-card">
+
+            <h2>Enter Your Details</h2>
+
+            <p class="subtitle">
+                Fill in the information below to estimate insurance charges.
+            </p>
+
+            <form id="insuranceForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input
+                            type="number"
+                            id="age"
+                            min="18"
+                            max="64"
+                            placeholder="Enter your age"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Gender</label>
+                        <select id="sex" required>
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bmi">BMI</label>
+                        <input
+                            type="number"
+                            id="bmi"
+                            min="0.1"
+                            max="100"
+                            step="0.1"
+                            placeholder="Enter BMI"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="children">Number of Children</label>
+                        <input
+                            type="number"
+                            id="children"
+                            min="0"
+                            max="20"
+                            placeholder="Enter number of children"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smoker">Smoking Status</label>
+                        <select id="smoker" required>
+                            <option value="">Select status</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="region">Region</label>
+                        <select id="region" required>
+                            <option value="">Select region</option>
+                            <option value="southwest">Southwest</option>
+                            <option value="southeast">Southeast</option>
+                            <option value="northwest">Northwest</option>
+                            <option value="northeast">Northeast</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="predictBtn">
+                    Predict Insurance Cost
+                </button>
+
+            </form>
+
+            <!-- Prediction Result -->
+            <div id="result" class="result hidden">
+                <div class="result-header">
+                    <span class="result-icon">✓</span>
+                    <h3>Prediction Generated Successfully</h3>
+                </div>
+                <p class="result-label">Your Estimated Insurance Cost</p>
+                <p id="predictionAmount">$0.00</p>
+                <div class="result-divider"></div>
+                <div class="result-details">
+                    <span>Prediction Model</span>
+                    <strong>Multiple Linear Regression</strong>
+                </div>
+                <div class="result-details">
+                    <span>Currency</span>
+                    <strong>USD ($)</strong>
+                </div>
+                <p class="result-disclaimer">
+                    Note: This is an educational estimate generated by a
+                    Machine Learning model. It is not an actual insurance quote.
+                </p>
+                <button type="button" id="resetBtn" class="reset-btn">
+                    Reset Form
+                </button>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+
+        </section>
+
+    </main>
+
+    <section class="metrics-section" id="performance">
+        <div class="metrics-container">
+            <h2>Model Performance Dashboard</h2>
+            <p class="metrics-subtitle">
+                Evaluation results of the trained Multiple Linear Regression model.
+            </p>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>R² Score</h3>
+                    <p id="r2Metric">Loading...</p>
+                    <small>Model explanatory power</small>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Adjusted R²</h3>
+                    <p id="adjustedR2Metric">Loading...</p>
+                    <small>Adjusted model performance</small>
+                </div>
+
+                <div class="metric-card">
+                    <h3>MAE</h3>
+                    <p id="maeMetric">Loading...</p>
+                    <small>Mean Absolute Error</small>
+                </div>
+
+                <div class="metric-card">
+                    <h3>RMSE</h3>
+                    <p id="rmseMetric">Loading...</p>
+                    <small>Root Mean Squared Error</small>
+                </div>
+            </div>
+
+            <div class="cv-card">
+                <h3>Cross Validation Results</h3>
+                <p>Mean R² Score:
+                    <strong id="cvMeanMetric">Loading...</strong>
+                </p>
+                <p>Standard Deviation:
+                    <strong id="cvStdMetric">Loading...</strong>
+                </p>
+            </div>
+
+            <p id="metricsError" class="error-message hidden"></p>
+        </div>
+    </section>
+
+    <section class="dataset-section" id="dataset">
+        <div class="dataset-container">
+            <h2>About the Dataset</h2>
+
+            <p class="dataset-subtitle">
+                Understanding the data used to train our Machine Learning model.
+            </p>
+
+            <div class="dataset-stats">
+                <div class="dataset-card">
+                    <h3>1,338</h3>
+                    <p>Total Records</p>
+                </div>
+
+                <div class="dataset-card">
+                    <h3>7</h3>
+                    <p>Total Features</p>
+                </div>
+
+                <div class="dataset-card">
+                    <h3>1</h3>
+                    <p>Target Variable</p>
+                </div>
+            </div>
+
+            <div class="dataset-details">
+                <h3>Dataset Features</h3>
+
+                <div class="feature-list">
+                    <span>Age</span>
+                    <span>Sex</span>
+                    <span>BMI</span>
+                    <span>Children</span>
+                    <span>Smoker</span>
+                    <span>Region</span>
+                    <span>Charges (Target)</span>
+                </div>
+
+                <p>
+                    The Medical Cost Personal Dataset contains demographic
+                    and lifestyle information used to estimate individual
+                    medical insurance charges.
+                </p>
+
+                <a href="https://www.kaggle.com/datasets/mirichoi0218/insurance"
+                   target="_blank" rel="noopener noreferrer">
+                    View Dataset on Kaggle →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="workflow-section" id="workflow">
+        <div class="workflow-container">
+
+            <h2>How It Works</h2>
+
+            <p class="workflow-subtitle">
+                Understanding the complete Machine Learning workflow
+                behind MediPredict.
+            </p>
+
+            <div class="workflow-grid">
+
+                <div class="workflow-card">
+                    <div class="workflow-number">01</div>
+                    <h3>Dataset Collection</h3>
+                    <p>
+                        Collect medical insurance data containing
+                        demographic and lifestyle information.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">02</div>
+                    <h3>Data Preprocessing</h3>
+                    <p>
+                        Encode categorical features and scale
+                        numerical features using preprocessing techniques.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">03</div>
+                    <h3>Model Training</h3>
+                    <p>
+                        Train a Multiple Linear Regression model
+                        to learn relationships between input features
+                        and insurance charges.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">04</div>
+                    <h3>Model Evaluation</h3>
+                    <p>
+                        Evaluate the trained model using MAE,
+                        MSE, RMSE and R² Score.
+                    </p>
+                </div>
+
+                <div class="workflow-card">
+                    <div class="workflow-number">05</div>
+                    <h3>Cost Prediction</h3>
+                    <p>
+                        Send user information to the FastAPI backend
+                        and generate estimated insurance charges.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <h2>About MediPredict</h2>
+            <p class="about-description">
+                MediPredict is a Machine Learning-based web application
+                designed to estimate medical insurance charges using
+                Multiple Linear Regression.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Project Objective</h3>
+                    <p>
+                        To analyze demographic and lifestyle factors
+                        and estimate medical insurance charges using
+                        a trained regression model.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>Technology Stack</h3>
+                    <p>
+                        Python, Pandas, NumPy, Scikit-learn,
+                        FastAPI, HTML, CSS and JavaScript.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>Machine Learning Algorithm</h3>
+                    <p>
+                        Multiple Linear Regression with
+                        numerical scaling and categorical
+                        feature encoding.
+                    </p>
+                </div>
+            </div>
+            <p class="about-disclaimer">
+                Disclaimer: Predictions are educational estimates
+                based on the training dataset. They are not actual
+                insurance quotes or financial advice.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <h3>MediPredict</h3>
+        <p>Machine Learning-Based Medical Insurance Cost Prediction</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#predict">Prediction</a>
+            <a href="#dataset">Dataset</a>
+            <a href="#workflow">How It Works</a>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 MediPredict | Academic Machine Learning Project</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
